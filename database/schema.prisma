@@ -1,0 +1,54 @@
+// Prisma schema for Agentic Blog System
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model BlogPost {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Core fields
+  slug      String   @unique
+  title     String
+  titleEs   String?
+  excerpt   String
+  excerptEs String?
+  author    String   @default("Your Name")
+
+  // Content (stored in MDX files, paths stored here)
+  mdxContent   String  @db.Text
+  mdxContentEs String? @db.Text
+
+  // Metadata
+  coverImage   String?
+  publishedAt  DateTime?
+  published    Boolean   @default(false)
+  readingTime  String    @default("5 min")
+  category     String    @default("Engineering")
+  complexity   String    @default("Intermediate")
+
+  // Arrays
+  tags         String[]
+  technologies String[]
+  keyTakeaways String[]
+  keyTakeawaysEs String[]
+
+  // SEO & Discovery
+  semanticKeywords String[]
+
+  // Analytics
+  views Int @default(0)
+
+  // Agent Context (for AI-powered features)
+  agentContext Boolean @default(false)
+
+  @@index([published, publishedAt])
+  @@index([category])
+  @@index([slug])
+}

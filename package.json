@@ -1,0 +1,33 @@
+{
+  "name": "agentic-blog-system",
+  "version": "1.0.0",
+  "description": "A modern, agent-friendly blog engine built for the AI era",
+  "author": "Marcelo 'Mars' Berta <mars@kuality.design>",
+  "license": "MIT",
+  "keywords": [
+    "blog",
+    "mdx",
+    "ai",
+    "agent",
+    "semantic",
+    "search",
+    "react",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/agentic-blog-system"
+  },
+  "scripts": {
+    "dev:api": "cd api && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "npm run build:api && npm run build:frontend",
+    "build:api": "cd api && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "db:migrate": "cd api && npx prisma migrate dev",
+    "db:studio": "cd api && npx prisma studio"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

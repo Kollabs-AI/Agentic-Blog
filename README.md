@@ -159,4 +159,3 @@ Built with inspiration from:
 
 **⭐ If you find this useful, give it a star!**
 
-Want to see it in action? Check out the [live demo](https://demo.agentic-blog.com) →
